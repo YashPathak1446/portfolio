@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { getAllProjects, formatYear } from '@/lib/projects';
 import { getRecentRepos } from '@/lib/github';
 import { getExperience, formatSpan } from '@/lib/experience';
@@ -153,7 +154,14 @@ export default async function Home() {
       <section id="about" className="about">
         <SectionHeading index={idx()} label="About" title="A bit more." />
         <div className="bio">
-          <img className="portrait" src="/images/yash_pathak.jpeg" alt="Yash Pathak" />
+          <Image
+            className="portrait"
+            src="/images/me/yash-about.jpg"
+            alt="Yash Pathak smiling in front of a waterfall"
+            width={1600}
+            height={2000}
+            sizes="(max-width: 48rem) 148px, 200px"
+          />
           <div>
           <p>
             I graduated from UC Irvine with a B.S. in Computer Science and spent the
