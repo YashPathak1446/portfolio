@@ -721,6 +721,7 @@ a { color: inherit; }
   letter-spacing: inherit;
   color: var(--ink-soft);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .nav-toggle:hover { color: var(--signal); }
