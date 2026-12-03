@@ -25,13 +25,10 @@ export default function Contact({ index }: { index: string }) {
         <p className="sec-label">
           <span className="sec-index">{index}</span> Contact
         </p>
-        <h2>
-          I&apos;m looking for new grad and entry-level software roles.
-        </h2>
+        <h2>Say hello.</h2>
         <p className="contact-lead">
-          If you&apos;re hiring, or you just want to talk about retrieval systems and
-          the infrastructure underneath them, I&apos;d like to hear from you. I reply
-          to everything.
+          If you want to talk about retrieval systems and the infrastructure
+          underneath them, I&apos;d like to hear from you. I reply to everything.
         </p>
 
         <div className="contact-actions">
