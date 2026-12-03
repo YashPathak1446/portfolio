@@ -1,3 +1,5 @@
+import { isValidElement } from 'react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { getProject, getSlugs, formatYear, getAdjacent } from '@/lib/projects';
@@ -6,13 +8,14 @@ import { getHeadings, slugify } from '@/lib/toc';
 function textOf(node: React.ReactNode): string {
   if (typeof node === 'string' || typeof node === 'number') return String(node);
   if (Array.isArray(node)) return node.map(textOf).join('');
-  if (node && typeof node === 'object' && 'props' in (node as any))
-    return textOf((node as any).props?.children);
+  if (isValidElement<{ children?: React.ReactNode }>(node)) return textOf(node.props.children);
   return '';
 }
 
 const mdxComponents = {
-  h2: (props: any) => <h2 id={slugify(textOf(props.children))} {...props} />,
+  h2: (props: React.ComponentProps<'h2'>) => (
+    <h2 id={slugify(textOf(props.children))} {...props} />
+  ),
 };
 
 export function generateStaticParams() {
@@ -35,7 +38,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <main className="article">
-      <a className="back" href="/#work">← All work</a>
+      <Link className="back" href="/#work">← All work</Link>
 
       <header>
         <p className="eyebrow" style={{ margin: 0 }}>{formatYear(p.date)}</p>

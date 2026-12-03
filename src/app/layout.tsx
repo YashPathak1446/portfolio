@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import './globals.css';
-import ThemeToggle from '@/components/ThemeToggle';
+import SiteNav from '@/components/SiteNav';
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, GITHUB_URL, LINKEDIN_URL, EMAIL } from '@/lib/site';
 
 
@@ -42,8 +43,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@type': 'Person',
               name: SITE_NAME,
               url: SITE_URL,
+              image: `${SITE_URL}/images/me/yash-about.jpg`,
               email: `mailto:${EMAIL}`,
-              jobTitle: 'Software Engineer',
+              jobTitle: 'AI Native Software Engineer',
+              worksFor: { '@type': 'Organization', name: 'Accenture' },
+              homeLocation: { '@type': 'Place', name: 'Bay Area, CA' },
               description: SITE_DESCRIPTION,
               alumniOf: {
                 '@type': 'CollegeOrUniversity',
@@ -62,21 +66,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <div className="shell">
           <header className="masthead">
-            <a href="/" className="wordmark">Yash Pathak</a>
-            <nav>
-              <a href="/#work">Work</a>
-              <a href="/#experience">Experience</a>
-              <a href="/#about">About</a>
-              <a href="/#resume">Résumé</a>
-              <a href="/#contact">Contact</a>
-              <a href="https://github.com/YashPathak1446">GitHub</a>
-              <ThemeToggle />
-            </nav>
+            <Link href="/" className="wordmark">Yash Pathak</Link>
+            <SiteNav />
           </header>
           {children}
           <footer className="foot">
             <span>© {new Date().getFullYear()} Yash Pathak</span>
-            <a href="/#contact">Get in touch</a>
+            <Link href="/#contact">Get in touch</Link>
           </footer>
         </div>
       </body>

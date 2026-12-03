@@ -1,11 +1,16 @@
+import Image from 'next/image';
 import { getAllProjects, formatYear } from '@/lib/projects';
 import { getRecentRepos } from '@/lib/github';
 import { getExperience, formatSpan } from '@/lib/experience';
-import EmbeddingField from '@/components/EmbeddingField';
+import PortraitField from '@/components/PortraitField';
 import Contact from '@/components/Contact';
 import Resume from '@/components/Resume';
 import SectionHeading from '@/components/SectionHeading';
 import GitHubActivity from '@/components/GitHubActivity';
+import ExperienceTabs from '@/components/ExperienceTabs';
+
+// Paragraphs for the "Beyond code" section; empty keeps the section hidden.
+const BEYOND_CODE: string[] = [];
 
 export default async function Home() {
   const projects = getAllProjects();
@@ -34,10 +39,10 @@ export default async function Home() {
           <div><dt>focus</dt><dd>AI infrastructure, backend systems</dd></div>
           <div><dt>recently</dt><dd>AWS + Terraform at Sorenson, RAG over 36M articles at 101gen</dd></div>
           <div><dt>education</dt><dd>B.S. Computer Science, UC Irvine</dd></div>
-          <div><dt>status</dt><dd className="open">open to new grad and entry-level roles</dd></div>
+          <div><dt>now</dt><dd className="now">AI Native Software Engineer at Accenture</dd></div>
         </dl>
         </div>
-        <EmbeddingField />
+        <PortraitField />
       </section>
 
       <section id="work">
@@ -115,30 +120,7 @@ export default async function Home() {
 
       <section id="experience" className="band">
         <SectionHeading index={idx()} label="Experience" title="Where I've worked." />
-        <ul className="log">
-          {roles.map((r) => (
-            <li className="role" key={`${r.org}-${r.start}`}>
-              <div className="role-when">
-                {formatSpan(r.start, r.end)}
-                <span className="role-where">{r.location}</span>
-              </div>
-              <div>
-                <h3>
-                  {r.role} <span className="role-org">· {r.org}</span>
-                </h3>
-                <p>{r.summary}</p>
-                {r.highlight && <p className="role-highlight">{r.highlight}</p>}
-                {r.stack.length > 0 && (
-                  <ul className="stack">
-                    {r.stack.map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
+        <ExperienceTabs items={roles.map((r) => ({ ...r, span: formatSpan(r.start, r.end) }))} />
       </section>
 
       <GitHubActivity repos={repos} index={repos.length ? idx() : ""} />
@@ -146,7 +128,14 @@ export default async function Home() {
       <section id="about" className="about">
         <SectionHeading index={idx()} label="About" title="A bit more." />
         <div className="bio">
-          <img className="portrait" src="/images/yash_pathak.jpeg" alt="Yash Pathak" />
+          <Image
+            className="portrait"
+            src="/images/me/yash-about.jpg"
+            alt="Yash Pathak smiling in front of a waterfall"
+            width={1600}
+            height={2000}
+            sizes="(max-width: 48rem) 252px, 340px"
+          />
           <div>
           <p>
             I graduated from UC Irvine with a B.S. in Computer Science and spent the
@@ -162,6 +151,17 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* TODO(yash): write "Beyond code" — add paragraphs to BEYOND_CODE below and the
+          section renders after About. Until then it stays out of the page entirely. */}
+      {BEYOND_CODE.length > 0 && (
+        <section id="beyond" className="about">
+          <SectionHeading index={idx()} label="Beyond code" title="Beyond code." />
+          {BEYOND_CODE.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </section>
+      )}
 
       <Resume index={idx()} />
 

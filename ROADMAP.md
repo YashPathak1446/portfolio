@@ -46,8 +46,16 @@ Grounded in what recruiters actually do: under 30 seconds on a first visit,
       `antibiotic-resistance-prediction`, `Web-Application`, `Spotify-Browser`
       have none, so they render bare in the activity feed
 
+## Decisions pending
+
+- **Fifth project → layout decision.** The four featured projects stay a 2×2
+  grid (a carousel would hide half of them behind clicks). If a fifth project
+  is added (3D object reconstruction, pending an audit), decide between a fifth
+  featured card, which breaks the 2×2, and an "Other projects" row beneath the
+  grid. The "Also built" index in `page.tsx` already renders non-featured
+  projects as a row, so the second option needs only `featured: false`.
+
 ## Deliberately parked
 
-- **Embedding field hero.** Looks clever, does nothing for a visitor.
-  Reconsider once the contact section and GitHub feed compete for the space
-  above the fold.
+- **Embedding field hero.** Replaced by the point-cloud portrait
+  (`PortraitField`). `EmbeddingField.tsx` stays in the repo, unused.

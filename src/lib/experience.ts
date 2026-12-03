@@ -4,10 +4,12 @@ import path from 'path';
 export type Role = {
   role: string;
   org: string;
+  short?: string; // tab label; falls back to org
   location: string;
   start: string;
   end: string;
   summary: string;
+  bullets?: string[];
   highlight?: string;
   stack: string[];
 };
