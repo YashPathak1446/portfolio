@@ -2,6 +2,7 @@
   {
     "role": "AI Native Software Engineer",
     "org": "Accenture",
+    "short": "Accenture",
     "location": "San Francisco, CA",
     "start": "2026-10",
     "end": "",
@@ -17,6 +18,7 @@
   {
     "role": "Software Engineer Intern",
     "org": "Sorenson Communications",
+    "short": "Sorenson",
     "location": "Salt Lake City, UT",
     "start": "2025-06",
     "end": "2025-10",
@@ -27,6 +29,7 @@
   {
     "role": "Software Engineer Intern",
     "org": "101gen.ai",
+    "short": "101gen.ai",
     "location": "Bay Area, CA",
     "start": "2024-07",
     "end": "2024-10",
@@ -37,6 +40,7 @@
   {
     "role": "AI Engineer Intern",
     "org": "AI Ensured",
+    "short": "AI Ensured",
     "location": "Remote",
     "start": "2023-07",
     "end": "2023-09",
@@ -47,6 +51,7 @@
   {
     "role": "AI Model Tester",
     "org": "Outlier AI",
+    "short": "Outlier",
     "location": "Remote — contract",
     "start": "2024-06",
     "end": "2025-06",
@@ -57,6 +62,7 @@
   {
     "role": "Computer Science Tutor",
     "org": "tutor.com",
+    "short": "Tutor.com",
     "location": "Remote",
     "start": "2023-07",
     "end": "2025-06",

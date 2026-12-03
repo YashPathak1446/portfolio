@@ -7,6 +7,7 @@ import Contact from '@/components/Contact';
 import Resume from '@/components/Resume';
 import SectionHeading from '@/components/SectionHeading';
 import GitHubActivity from '@/components/GitHubActivity';
+import ExperienceTabs from '@/components/ExperienceTabs';
 
 export default async function Home() {
   const projects = getAllProjects();
@@ -116,37 +117,7 @@ export default async function Home() {
 
       <section id="experience" className="band">
         <SectionHeading index={idx()} label="Experience" title="Where I've worked." />
-        <ul className="log">
-          {roles.map((r) => (
-            <li className="role" key={`${r.org}-${r.start}`}>
-              <div className="role-when">
-                {formatSpan(r.start, r.end)}
-                <span className="role-where">{r.location}</span>
-              </div>
-              <div>
-                <h3>
-                  {r.role} <span className="role-org">· {r.org}</span>
-                </h3>
-                {r.summary && <p>{r.summary}</p>}
-                {r.bullets && r.bullets.length > 0 && (
-                  <ul className="role-bullets">
-                    {r.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                )}
-                {r.highlight && <p className="role-highlight">{r.highlight}</p>}
-                {r.stack.length > 0 && (
-                  <ul className="stack">
-                    {r.stack.map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
+        <ExperienceTabs items={roles.map((r) => ({ ...r, span: formatSpan(r.start, r.end) }))} />
       </section>
 
       <GitHubActivity repos={repos} index={repos.length ? idx() : ""} />
