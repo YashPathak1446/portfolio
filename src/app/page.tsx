@@ -34,7 +34,7 @@ export default async function Home() {
           <div><dt>focus</dt><dd>AI infrastructure, backend systems</dd></div>
           <div><dt>recently</dt><dd>AWS + Terraform at Sorenson, RAG over 36M articles at 101gen</dd></div>
           <div><dt>education</dt><dd>B.S. Computer Science, UC Irvine</dd></div>
-          <div><dt>status</dt><dd className="open">open to new grad and entry-level roles</dd></div>
+          <div><dt>now</dt><dd className="now">AI Native Software Engineer at Accenture</dd></div>
         </dl>
         </div>
         <EmbeddingField />

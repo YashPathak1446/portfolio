@@ -631,7 +631,7 @@ a { color: inherit; }
   color: var(--ink-soft);
 }
 
-.record dd.open { color: var(--signal); }
+.record dd.now { color: var(--signal); }
 
 .reading {
   display: grid;
