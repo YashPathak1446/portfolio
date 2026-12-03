@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { getProject, getSlugs, formatYear, getAdjacent } from '@/lib/projects';
@@ -35,7 +36,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <main className="article">
-      <a className="back" href="/#work">← All work</a>
+      <Link className="back" href="/#work">← All work</Link>
 
       <header>
         <p className="eyebrow" style={{ margin: 0 }}>{formatYear(p.date)}</p>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import './globals.css';
 import ThemeToggle from '@/components/ThemeToggle';
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, GITHUB_URL, LINKEDIN_URL, EMAIL } from '@/lib/site';
@@ -62,13 +63,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <div className="shell">
           <header className="masthead">
-            <a href="/" className="wordmark">Yash Pathak</a>
+            <Link href="/" className="wordmark">Yash Pathak</Link>
             <nav>
-              <a href="/#work">Work</a>
-              <a href="/#experience">Experience</a>
-              <a href="/#about">About</a>
-              <a href="/#resume">Résumé</a>
-              <a href="/#contact">Contact</a>
+              <Link href="/#work">Work</Link>
+              <Link href="/#experience">Experience</Link>
+              <Link href="/#about">About</Link>
+              <Link href="/#resume">Résumé</Link>
+              <Link href="/#contact">Contact</Link>
               <a href="https://github.com/YashPathak1446">GitHub</a>
               <ThemeToggle />
             </nav>
@@ -76,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <footer className="foot">
             <span>© {new Date().getFullYear()} Yash Pathak</span>
-            <a href="/#contact">Get in touch</a>
+            <Link href="/#contact">Get in touch</Link>
           </footer>
         </div>
       </body>
