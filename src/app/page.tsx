@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { getAllProjects, formatYear } from '@/lib/projects';
 import { getRecentRepos } from '@/lib/github';
 import { getExperience, formatSpan } from '@/lib/experience';
-import EmbeddingField from '@/components/EmbeddingField';
+import PortraitField from '@/components/PortraitField';
 import Contact from '@/components/Contact';
 import Resume from '@/components/Resume';
 import SectionHeading from '@/components/SectionHeading';
@@ -38,7 +38,7 @@ export default async function Home() {
           <div><dt>now</dt><dd className="now">AI Native Software Engineer at Accenture</dd></div>
         </dl>
         </div>
-        <EmbeddingField />
+        <PortraitField />
       </section>
 
       <section id="work">

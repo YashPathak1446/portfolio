@@ -836,6 +836,29 @@ html { overflow-x: clip; }
   .field canvas { min-height: 17rem; }
 }
 
+/* hero point-cloud portrait (PortraitField) */
+.portrait-field {
+  position: relative;
+  align-self: stretch;
+  min-height: 32rem;
+}
+
+.portrait-field canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+@media (max-width: 62rem) {
+  .portrait-field { min-height: 26rem; margin-top: 2rem; }
+}
+
+@media (max-width: 34rem) {
+  .portrait-field { min-height: 20rem; margin-top: 1.5rem; }
+}
+
 .contact { margin-bottom: 0; border-bottom: 0; }
 
 .contact-inner { max-width: 46rem; }
