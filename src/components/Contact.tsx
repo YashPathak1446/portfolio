@@ -1,10 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-
-const EMAIL = 'yashpathak1446@gmail.com';
-const GITHUB = 'https://github.com/YashPathak1446';
-const LINKEDIN = 'https://www.linkedin.com/in/yash-pathak-6074a1210/';
+import { EMAIL, GITHUB_URL as GITHUB, LINKEDIN_URL as LINKEDIN } from '@/lib/site';
 
 export default function Contact({ index }: { index: string }) {
   const [copied, setCopied] = useState(false);
