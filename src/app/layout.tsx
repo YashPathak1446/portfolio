@@ -44,7 +44,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               name: SITE_NAME,
               url: SITE_URL,
               email: `mailto:${EMAIL}`,
-              jobTitle: 'Software Engineer',
+              jobTitle: 'AI Native Software Engineer',
+              worksFor: { '@type': 'Organization', name: 'Accenture' },
+              homeLocation: { '@type': 'Place', name: 'Bay Area, CA' },
               description: SITE_DESCRIPTION,
               alumniOf: {
                 '@type': 'CollegeOrUniversity',
