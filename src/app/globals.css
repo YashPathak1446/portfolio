@@ -10,6 +10,7 @@
   --signal: #1d6e5a;
   --wash: #e9f0ed;
   --on-signal: #ffffff;
+  --portrait-min: 0.24; /* hero point cloud: faintest dot opacity */
 
   --display: 'Bricolage Grotesque', system-ui, sans-serif;
   --body: 'Source Serif 4', Georgia, serif;
@@ -29,6 +30,7 @@
   --signal: #5dcaa5;
   --wash: #16241f;
   --on-signal: #0e1116;
+  --portrait-min: 0.18;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -42,6 +44,7 @@
     --signal: #5dcaa5;
     --wash: #16241f;
     --on-signal: #0e1116;
+    --portrait-min: 0.18;
   }
 }
 
@@ -798,7 +801,7 @@ html { overflow-x: clip; }
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 0 clamp(2rem, 5vw, 4.5rem);
   align-items: center;
   max-width: none;

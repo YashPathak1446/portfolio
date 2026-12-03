@@ -2,28 +2,34 @@
 
 import { useEffect, useRef } from 'react';
 
-// Point cloud from scripts/generate-portrait-points.py: flat [x, y, z, b] ints,
-// x/y 0..1000 in the figure's box, z/b 0..255 (z = nearer, b = facing the viewer).
-type PointFile = { v: number; aspect: number; rows: number; points: number[] };
+// Point cloud from scripts/generate-portrait-points.py (format v2): flat [x, y, z, s, a] ints,
+// x/y 0..1000 in the bust's box, z/s/a 0..63 (z = nearer, s = dot size, a = dot opacity).
+type PointFile = { v: number; aspect: number; rows: number; lift: number; points: number[] };
 
 type Cloud = {
   n: number;
   x: Float32Array;
   y: Float32Array;
   z: Float32Array;
-  b: Float32Array;
+  s: Float32Array;
+  a: Float32Array;
   ox: Float32Array; // eased cursor offset, px
   oy: Float32Array;
   aspect: number;
   rows: number;
+  lift: number; // scan-line spacings the nearest surface rises by
 };
 
 const SRC = '/data/portrait-points.json';
+const STRIDE = 5;
+const Q = 63;
 const SWAY = (15 * Math.PI) / 180; // ±15° about the vertical axis
 const SWAY_PERIOD = 16000; // ms per full sway
 const STATIC_ANGLE = (-7 * Math.PI) / 180; // reduced motion: a still three-quarter turn
 const DEPTH = 0.45; // depth range as a fraction of figure width
-const LIFT_ROWS = 2.5; // matches the generator preview
+const FILL_W = 0.92; // share of the column width the bust may use (sway needs a little room)
+const FILL_H = 0.96;
+const TOP = 0.02; // gap above the bust, fraction of canvas height
 const WAVE_ROWS = 0.28; // wave amplitude in scan-line spacings
 const WAVE_PERIOD = 6500;
 const PUSH_RADIUS = 80; // px
@@ -31,30 +37,33 @@ const PUSH_STRENGTH = 18; // px at the cursor
 const EASE = 0.12; // per-frame ease toward the push target
 const FRAME_MS = 1000 / 60 - 1; // cap at ~60fps on high-refresh screens
 const SMALL_SCREEN = 640; // below this canvas width, draw every other dot
-const BINS = 6; // alpha buckets, one fill per bucket per frame
+const BINS = 8; // opacity buckets, one fill per bucket per frame
 
 function toCloud(file: PointFile, thin: boolean): Cloud {
   const step = thin ? 2 : 1;
-  const total = file.points.length / 4;
+  const total = file.points.length / STRIDE;
   const n = Math.ceil(total / step);
   const c: Cloud = {
     n,
     x: new Float32Array(n),
     y: new Float32Array(n),
     z: new Float32Array(n),
-    b: new Float32Array(n),
+    s: new Float32Array(n),
+    a: new Float32Array(n),
     ox: new Float32Array(n),
     oy: new Float32Array(n),
     aspect: file.aspect,
     rows: file.rows,
+    lift: file.lift,
   };
   // points are ordered along each scan line, so skipping alternate dots keeps every line
   for (let i = 0, j = 0; i < total; i += step, j++) {
-    const k = i * 4;
+    const k = i * STRIDE;
     c.x[j] = file.points[k] / 1000;
     c.y[j] = file.points[k + 1] / 1000;
-    c.z[j] = file.points[k + 2] / 255;
-    c.b[j] = file.points[k + 3] / 255;
+    c.z[j] = file.points[k + 2] / Q;
+    c.s[j] = file.points[k + 3] / Q;
+    c.a[j] = file.points[k + 4] / Q;
   }
   return c;
 }
@@ -82,17 +91,21 @@ export default function PortraitField() {
     let elapsed = 0; // animation time, frozen while paused so nothing jumps on resume
     let last = 0;
     let color = '#1d6e5a';
+    let minAlpha = 0.2;
     const pointer = { x: 0, y: 0, active: false };
     const bins: Path2D[] = [];
 
     function readTheme() {
-      color = getComputedStyle(document.documentElement).getPropertyValue('--signal').trim() || color;
+      const css = getComputedStyle(document.documentElement);
+      color = css.getPropertyValue('--signal').trim() || color;
+      const m = parseFloat(css.getPropertyValue('--portrait-min'));
+      if (Number.isFinite(m)) minAlpha = m;
     }
 
     function resize() {
       const rect = cv.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const wasThin = cloud ? cloud.n < (file?.points.length ?? 0) / 4 : null;
+      const wasThin = cloud ? cloud.n < (file?.points.length ?? 0) / STRIDE : null;
       w = rect.width;
       h = rect.height;
       cv.width = Math.round(w * dpr);
@@ -107,13 +120,14 @@ export default function PortraitField() {
       if (!cloud) return;
       const c = cloud;
 
-      // fit the figure, leaving room for the sway to swing the shoulders
-      const figH = Math.min(h * 0.9, (w * 0.94) / c.aspect);
+      // fill the column width, pinned to the top; the lifted rows need headroom above the bust
+      const liftShare = c.lift / c.rows;
+      const figH = Math.min((h * FILL_H) / (1 + liftShare), (w * FILL_W) / c.aspect);
       const figW = figH * c.aspect;
-      const cx = w / 2;
-      const cy = h / 2;
       const rowPx = figH / c.rows;
       const dotPx = rowPx / 2.4;
+      const cx = w / 2;
+      const cy = h * TOP + c.lift * rowPx + figH / 2;
       const depth = figW * DEPTH;
       const cam = figW * 3; // perspective distance
 
@@ -133,7 +147,7 @@ export default function PortraitField() {
         const rz = -X * sin + Z * cos;
         const p = cam / (cam - rz);
 
-        let Y = (c.y[i] - 0.5) * figH - LIFT_ROWS * rowPx * c.z[i];
+        let Y = (c.y[i] - 0.5) * figH - c.lift * rowPx * c.z[i];
         Y += wave * Math.sin(c.x[i] * 9 - wavePhase + c.y[i] * 4);
 
         let sx = cx + rx * p;
@@ -156,17 +170,16 @@ export default function PortraitField() {
         sx += c.ox[i];
         sy += c.oy[i];
 
-        const b = c.b[i];
-        const r = Math.max(0.55, dotPx * (0.16 + 0.26 * b) * p);
-        const bin = Math.min(BINS - 1, Math.floor(b * BINS));
+        const r = Math.max(0.6, dotPx * (0.16 + 0.5 * c.s[i]) * p);
+        const bin = Math.min(BINS - 1, Math.floor(c.a[i] * BINS));
         bins[bin].moveTo(sx + r, sy);
         bins[bin].arc(sx, sy, r, 0, Math.PI * 2);
       }
 
       ctx.fillStyle = color;
       for (let i = 0; i < BINS; i++) {
-        const b = (i + 0.5) / BINS;
-        ctx.globalAlpha = 0.14 + 0.86 * b ** 1.5;
+        const a = (i + 0.5) / BINS;
+        ctx.globalAlpha = minAlpha + (1 - minAlpha) * a;
         ctx.fill(bins[i]);
       }
       ctx.globalAlpha = 1;
@@ -234,7 +247,7 @@ export default function PortraitField() {
         return res.json() as Promise<PointFile>;
       })
       .then((data) => {
-        if (cancelled || data.v !== 1 || !Array.isArray(data.points)) return;
+        if (cancelled || data.v !== 2 || !Array.isArray(data.points)) return;
         file = data;
         cloud = toCloud(data, w < SMALL_SCREEN);
         sync();
