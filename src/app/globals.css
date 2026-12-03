@@ -523,13 +523,13 @@ a { color: inherit; }
 
 .bio {
   display: grid;
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: 340px 1fr;
   gap: 0 3rem;
   align-items: start;
 }
 
 .portrait {
-  width: 200px;
+  width: 340px;
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
@@ -576,7 +576,7 @@ a { color: inherit; }
   .entry-grid { grid-template-columns: 1fr; }
   .thumb { display: none; }
   .bio { grid-template-columns: 1fr; gap: 1.5rem; }
-  .portrait { width: 148px; }
+  .portrait { width: 252px; }
 }
 
 .about:has(.bio) { max-width: 60rem; }

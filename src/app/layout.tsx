@@ -43,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@type': 'Person',
               name: SITE_NAME,
               url: SITE_URL,
+              image: `${SITE_URL}/images/me/yash-about.jpg`,
               email: `mailto:${EMAIL}`,
               jobTitle: 'AI Native Software Engineer',
               worksFor: { '@type': 'Organization', name: 'Accenture' },

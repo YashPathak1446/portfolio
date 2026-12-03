@@ -160,7 +160,7 @@ export default async function Home() {
             alt="Yash Pathak smiling in front of a waterfall"
             width={1600}
             height={2000}
-            sizes="(max-width: 48rem) 148px, 200px"
+            sizes="(max-width: 48rem) 252px, 340px"
           />
           <div>
           <p>
