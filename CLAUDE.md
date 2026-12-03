@@ -16,8 +16,14 @@ Yash Pathak's portfolio (Next.js App Router, MDX case studies, deployed on Verce
 ## Working
 
 - Ask before reading, searching or changing anything outside this repo and `../portfolio-photo-candidates/`.
-- Work on a branch, with small commits: one per change.
+- Never push, open a PR, or merge without Yash's explicit go-ahead for that specific action. Approval for one doesn't carry over to the next.
 - Windows/PowerShell: bracketed paths like `src/app/projects/[slug]` are wildcards there. Quote them, or use `-LiteralPath`.
+
+## Workflow
+
+- Propose a plan before building anything non-trivial, and wait for the OK.
+- Work on a branch, with one commit per change.
+- After each step: run `npm run build`, `npm run lint` and `npm run typecheck`. If anything visual changed, take screenshots at 1440px and 390px in both light and dark themes. Then stop for review before the next step.
 
 ## Commands
 
