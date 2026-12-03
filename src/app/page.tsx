@@ -28,6 +28,7 @@ export default async function Home() {
     <main>
       <section className="hero">
         <div className="hero-text">
+        <p className="hello">Hi, I’m Yash.</p>
         <p className="eyebrow">Bay Area, CA</p>
         <h1>I build the plumbing underneath AI systems.</h1>
         <p>
@@ -138,10 +139,12 @@ export default async function Home() {
           />
           <div>
           <p>
-            I graduated from UC Irvine with a B.S. in Computer Science and spent the
-            last two years split between cloud infrastructure and applied machine
-            learning — building CI/CD and observability pipelines on AWS, and a
-            retrieval-augmented system over a 36-million-article corpus.
+            I&apos;m an AI Native Software Engineer at Accenture in San Francisco,
+            building agentic AI systems. I graduated from UC Irvine with a B.S. in
+            Computer Science and spent two years split between cloud infrastructure
+            and applied machine learning — building CI/CD and observability
+            pipelines on AWS, and a retrieval-augmented system over a
+            36-million-article corpus.
           </p>
           <p>
             The thread connecting them is that models are the easy part. Whatever
