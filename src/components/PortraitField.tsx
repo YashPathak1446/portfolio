@@ -2,17 +2,22 @@
 
 import { useEffect, useRef } from 'react';
 
-// Point cloud from scripts/generate-portrait-points.py (format v2): flat [x, y, z, s, a] ints,
-// x/y 0..1000 in the bust's box, z/s/a 0..63 (z = nearer, s = dot size, a = dot opacity).
+// Point cloud from scripts/generate-portrait-points.py (format v3): flat [x, y, z, sd, ad, sl, al]
+// ints. x/y 0..1000 in the bust's box; z (nearer), dot size and opacity 0..63. Size/opacity come
+// in a dark-theme and a light-theme pair, because luminance shading inverts on a light background.
 type PointFile = { v: number; aspect: number; rows: number; lift: number; points: number[] };
+
+type Shade = 'dark' | 'light';
+type Pair = { s: Float32Array; a: Float32Array };
 
 type Cloud = {
   n: number;
   x: Float32Array;
   y: Float32Array;
   z: Float32Array;
-  s: Float32Array;
-  a: Float32Array;
+  shades: Record<Shade, Pair>;
+  s: Float32Array; // active theme's dot size
+  a: Float32Array; // active theme's dot opacity
   ox: Float32Array; // eased cursor offset, px
   oy: Float32Array;
   aspect: number;
@@ -21,7 +26,7 @@ type Cloud = {
 };
 
 const SRC = '/data/portrait-points.json';
-const STRIDE = 5;
+const STRIDE = 7;
 const Q = 63;
 const SWAY = (15 * Math.PI) / 180; // ±15° about the vertical axis
 const SWAY_PERIOD = 16000; // ms per full sway
@@ -39,17 +44,20 @@ const FRAME_MS = 1000 / 60 - 1; // cap at ~60fps on high-refresh screens
 const SMALL_SCREEN = 640; // below this canvas width, draw every other dot
 const BINS = 8; // opacity buckets, one fill per bucket per frame
 
-function toCloud(file: PointFile, thin: boolean): Cloud {
+function toCloud(file: PointFile, thin: boolean, shade: Shade): Cloud {
   const step = thin ? 2 : 1;
   const total = file.points.length / STRIDE;
   const n = Math.ceil(total / step);
+  const pair = (): Pair => ({ s: new Float32Array(n), a: new Float32Array(n) });
+  const shades = { dark: pair(), light: pair() };
   const c: Cloud = {
     n,
     x: new Float32Array(n),
     y: new Float32Array(n),
     z: new Float32Array(n),
-    s: new Float32Array(n),
-    a: new Float32Array(n),
+    shades,
+    s: shades[shade].s,
+    a: shades[shade].a,
     ox: new Float32Array(n),
     oy: new Float32Array(n),
     aspect: file.aspect,
@@ -62,8 +70,10 @@ function toCloud(file: PointFile, thin: boolean): Cloud {
     c.x[j] = file.points[k] / 1000;
     c.y[j] = file.points[k + 1] / 1000;
     c.z[j] = file.points[k + 2] / Q;
-    c.s[j] = file.points[k + 3] / Q;
-    c.a[j] = file.points[k + 4] / Q;
+    shades.dark.s[j] = file.points[k + 3] / Q;
+    shades.dark.a[j] = file.points[k + 4] / Q;
+    shades.light.s[j] = file.points[k + 5] / Q;
+    shades.light.a[j] = file.points[k + 6] / Q;
   }
   return c;
 }
@@ -92,6 +102,7 @@ export default function PortraitField() {
     let last = 0;
     let color = '#1d6e5a';
     let minAlpha = 0.2;
+    let shade: Shade = 'light';
     const pointer = { x: 0, y: 0, active: false };
     const bins: Path2D[] = [];
 
@@ -100,6 +111,11 @@ export default function PortraitField() {
       color = css.getPropertyValue('--signal').trim() || color;
       const m = parseFloat(css.getPropertyValue('--portrait-min'));
       if (Number.isFinite(m)) minAlpha = m;
+      shade = css.getPropertyValue('--portrait-shade').trim() === 'dark' ? 'dark' : 'light';
+      if (cloud) {
+        cloud.s = cloud.shades[shade].s;
+        cloud.a = cloud.shades[shade].a;
+      }
     }
 
     function resize() {
@@ -112,7 +128,7 @@ export default function PortraitField() {
       cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const thin = w < SMALL_SCREEN;
-      if (file && thin !== wasThin) cloud = toCloud(file, thin);
+      if (file && thin !== wasThin) cloud = toCloud(file, thin, shade);
     }
 
     function draw(t: number) {
@@ -247,9 +263,9 @@ export default function PortraitField() {
         return res.json() as Promise<PointFile>;
       })
       .then((data) => {
-        if (cancelled || data.v !== 2 || !Array.isArray(data.points)) return;
+        if (cancelled || data.v !== 3 || !Array.isArray(data.points)) return;
         file = data;
-        cloud = toCloud(data, w < SMALL_SCREEN);
+        cloud = toCloud(data, w < SMALL_SCREEN, shade);
         sync();
       })
       .catch(() => {

@@ -11,6 +11,7 @@
   --wash: #e9f0ed;
   --on-signal: #ffffff;
   --portrait-min: 0.24; /* hero point cloud: faintest dot opacity */
+  --portrait-shade: light; /* which shading pair PortraitField draws */
 
   --display: 'Bricolage Grotesque', system-ui, sans-serif;
   --body: 'Source Serif 4', Georgia, serif;
@@ -31,6 +32,7 @@
   --wash: #16241f;
   --on-signal: #0e1116;
   --portrait-min: 0.18;
+  --portrait-shade: dark;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -45,6 +47,7 @@
     --wash: #16241f;
     --on-signal: #0e1116;
     --portrait-min: 0.18;
+    --portrait-shade: dark;
   }
 }
 
