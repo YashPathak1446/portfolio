@@ -450,6 +450,16 @@ a { color: inherit; }
   max-width: var(--measure);
 }
 
+.role-bullets {
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--ink-soft);
+  max-width: var(--measure);
+}
+
+.role-bullets li + li { margin-top: 0.35rem; }
+.role-bullets li::marker { color: var(--signal); }
+
 .role-highlight {
   margin-top: 0.9rem;
   padding: 0.75rem 1rem;

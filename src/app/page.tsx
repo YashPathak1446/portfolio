@@ -126,7 +126,14 @@ export default async function Home() {
                 <h3>
                   {r.role} <span className="role-org">· {r.org}</span>
                 </h3>
-                <p>{r.summary}</p>
+                {r.summary && <p>{r.summary}</p>}
+                {r.bullets && r.bullets.length > 0 && (
+                  <ul className="role-bullets">
+                    {r.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                )}
                 {r.highlight && <p className="role-highlight">{r.highlight}</p>}
                 {r.stack.length > 0 && (
                   <ul className="stack">

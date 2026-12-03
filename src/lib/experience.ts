@@ -8,6 +8,7 @@ export type Role = {
   start: string;
   end: string;
   summary: string;
+  bullets?: string[];
   highlight?: string;
   stack: string[];
 };

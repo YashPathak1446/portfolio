@@ -1,5 +1,20 @@
 [
   {
+    "role": "AI Native Software Engineer",
+    "org": "Accenture",
+    "location": "San Francisco, CA",
+    "start": "2026-10",
+    "end": "",
+    "summary": "",
+    "bullets": [
+      "Completed a two-week technical consultancy program in Chicago as part of Accenture's new-hire onboarding.",
+      "Currently building agentic AI systems: multi-agent architectures, agentic workflows, and orchestration.",
+      "Working through Claude Code and Anthropic's developer and architect foundations courses ahead of client placement."
+    ],
+    "highlight": "",
+    "stack": []
+  },
+  {
     "role": "Software Engineer Intern",
     "org": "Sorenson Communications",
     "location": "Salt Lake City, UT",
