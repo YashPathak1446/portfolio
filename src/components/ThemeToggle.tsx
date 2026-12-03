@@ -1,30 +1,58 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 type Mode = 'light' | 'dark';
 
-export default function ThemeToggle() {
-  const [mode, setMode] = useState<Mode>('light');
-  const [ready, setReady] = useState(false);
+const DARK_QUERY = '(prefers-color-scheme: dark)';
 
-  useEffect(() => {
-    const stored = localStorage.getItem('theme') as Mode | null;
-    const system: Mode = window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light';
-    setMode(stored ?? system);
-    setReady(true);
-  }, []);
+// The theme lives on <html data-theme>, set before first paint by the inline script in
+// layout.tsx. Without an explicit choice the system preference applies (see globals.css).
+function readMode(): Mode {
+  const set = document.documentElement.getAttribute('data-theme');
+  if (set === 'light' || set === 'dark') return set;
+  return window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
+}
+
+function subscribe(onChange: () => void): () => void {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  const media = window.matchMedia(DARK_QUERY);
+  media.addEventListener('change', onChange);
+
+  // keep other open tabs in step when the choice changes in one of them
+  function onStorage(e: StorageEvent) {
+    if (e.key !== 'theme' || (e.newValue !== 'light' && e.newValue !== 'dark')) return;
+    document.documentElement.setAttribute('data-theme', e.newValue);
+  }
+  window.addEventListener('storage', onStorage);
+
+  return () => {
+    observer.disconnect();
+    media.removeEventListener('change', onChange);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+// The server can't know the theme, so it renders the toggle unresolved; it fades in once
+// the client snapshot is read, and can never show the wrong position.
+function serverMode(): Mode | null {
+  return null;
+}
+
+export default function ThemeToggle() {
+  const mode = useSyncExternalStore<Mode | null>(subscribe, readMode, serverMode);
+  const dark = mode === 'dark';
 
   function toggle() {
-    const next: Mode = mode === 'dark' ? 'light' : 'dark';
-    setMode(next);
+    const next: Mode = readMode() === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* storage blocked (private mode): the choice still applies for this page view */
+    }
   }
-
-  const dark = mode === 'dark';
 
   return (
     <button
@@ -34,7 +62,7 @@ export default function ThemeToggle() {
       aria-checked={dark}
       aria-label="Toggle dark mode"
       onClick={toggle}
-      data-ready={ready}
+      data-ready={mode !== null}
     >
       <span className="switch-track">
         <span className="switch-icon switch-sun" aria-hidden="true">
