@@ -9,6 +9,9 @@ import SectionHeading from '@/components/SectionHeading';
 import GitHubActivity from '@/components/GitHubActivity';
 import ExperienceTabs from '@/components/ExperienceTabs';
 
+// Paragraphs for the "Beyond code" section; empty keeps the section hidden.
+const BEYOND_CODE: string[] = [];
+
 export default async function Home() {
   const projects = getAllProjects();
   const roles = getExperience();
@@ -148,6 +151,17 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* TODO(yash): write "Beyond code" — add paragraphs to BEYOND_CODE below and the
+          section renders after About. Until then it stays out of the page entirely. */}
+      {BEYOND_CODE.length > 0 && (
+        <section id="beyond" className="about">
+          <SectionHeading index={idx()} label="Beyond code" title="Beyond code." />
+          {BEYOND_CODE.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </section>
+      )}
 
       <Resume index={idx()} />
 
