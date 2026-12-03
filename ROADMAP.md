@@ -55,6 +55,25 @@ Grounded in what recruiters actually do: under 30 seconds on a first visit,
   grid. The "Also built" index in `page.tsx` already renders non-featured
   projects as a row, so the second option needs only `featured: false`.
 
+## Paused
+
+- **Résumé: add Accenture.** Paused until there is defined Accenture work to
+  describe (expected early 2027). When it resumes:
+  - The source of truth is the JobScout master,
+    `jobscout/data/master_resumes/yash_pathak.tex`. The copy under
+    `Documents/Claude/Projects/AI Red Teaming Engineer/` is an older version
+    (no Portfolio link, Next.js/MDX or Vercel).
+  - Locate the `.tex` that `public/resume.pdf` was built from. It is a condensed
+    one-page edit, not either copy above. Adding Accenture will likely need a
+    cut elsewhere to stay on one page. Then replace `public/resume.pdf` and
+    regenerate `public/images/resume-preview.jpg`.
+  - Reconcile end dates: the master lists Outlier AI (June 2024 -- Current) and
+    tutor.com (July 2023 -- Current), while `content/experience.json` ends both
+    in June 2025.
+- **Possible fifth project: 3D object reconstruction.** Paused pending an audit
+  of the project. Adding it triggers the layout decision under
+  "Decisions pending".
+
 ## Deliberately parked
 
 - **Embedding field hero.** Replaced by the point-cloud portrait
