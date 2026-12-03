@@ -28,6 +28,7 @@ export default async function Home() {
     <main>
       <section className="hero">
         <div className="hero-text">
+        <p className="hello">Hi, I’m Yash.</p>
         <p className="eyebrow">Bay Area, CA</p>
         <h1>I build the plumbing underneath AI systems.</h1>
         <p>
