@@ -700,11 +700,51 @@ a { color: inherit; }
   .record dt { padding-top: 0; }
 }
 
-.masthead nav { flex-wrap: wrap; justify-content: flex-end; }
+/* primary nav (SiteNav): inline links on wide screens, a "Menu" disclosure on phones */
+.site-nav { align-items: center; }
 
-@media (max-width: 30rem) {
-  .masthead { gap: 0.75rem; }
-  .masthead nav { gap: 0.9rem 1rem; }
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-toggle {
+  display: none;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.nav-toggle:hover { color: var(--signal); }
+
+@media (max-width: 44rem) {
+  .masthead { position: relative; flex-wrap: nowrap; align-items: center; }
+  .masthead .site-nav { gap: 0.75rem; }
+  .nav-toggle { display: inline-flex; align-items: center; }
+  .nav-links { display: none; }
+
+  .nav-links[data-open='true'] {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    padding: 0.25rem 0 0.75rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.875rem;
+  }
 }
 
 html { overflow-x: clip; }
@@ -1297,7 +1337,6 @@ html { overflow-x: clip; }
 .masthead { padding-top: 1rem; padding-bottom: 0.75rem; }
 
 @media (max-width: 40rem) {
-  .masthead nav { gap: 0 1.1rem; }
   .hero { padding-top: 2.5rem; }
   .record { margin-top: 2rem; }
   .card-body { padding-top: 0.9rem; }

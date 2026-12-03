@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import './globals.css';
-import ThemeToggle from '@/components/ThemeToggle';
+import SiteNav from '@/components/SiteNav';
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, GITHUB_URL, LINKEDIN_URL, EMAIL } from '@/lib/site';
 
 
@@ -67,15 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="shell">
           <header className="masthead">
             <Link href="/" className="wordmark">Yash Pathak</Link>
-            <nav>
-              <Link href="/#work">Work</Link>
-              <Link href="/#experience">Experience</Link>
-              <Link href="/#about">About</Link>
-              <Link href="/#resume">Résumé</Link>
-              <Link href="/#contact">Contact</Link>
-              <a href="https://github.com/YashPathak1446">GitHub</a>
-              <ThemeToggle />
-            </nav>
+            <SiteNav />
           </header>
           {children}
           <footer className="foot">
